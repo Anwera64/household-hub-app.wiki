@@ -8,8 +8,9 @@
    Release archive to TestFlight, then writes the release notes. Neither build is kept on GitHub.
 3. Firebase emails the testers; TestFlight offers the build once Apple has processed it. A version
    uploads once: a broken upload is fixed by a patch release. TestFlight builds expire after 90 days.
-4. Patches for the latest minor: fix on `master` first, then cherry-pick into `release/x.y`, cut from
-   the tag `vX.Y.0` when first needed. Merging the patch's version bump there releases it too, but the
+4. Patches for the latest minor: fix on `master` first, then cherry-pick into `release/x.y`. When work
+   on a new minor starts, cut `release/x.y` for the current one off `master` first; a late cut uses the
+   newest `vX.Y.*` tag, never `vX.Y.0`, which would drop patches already released. Merging the patch's version bump there releases it too, but the
    GitHub release is not marked latest. Older minors get no release branch.
 
 The keys live in the repository's **`release` environment**, limited to `master`, `release/*` and the `v*`
